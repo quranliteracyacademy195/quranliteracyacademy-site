@@ -13,7 +13,7 @@ function validSignature(raw, sig, secret) {
 }
 
 exports.handler = async (event) => {
-  const secret = process.env.PAYSTACK_SECRET_KEY;
+  const secret = String(process.env.PAYSTACK_SECRET_KEY || '').trim().replace(/^["']+|["']+$/g, '').trim();
   if (event.httpMethod !== 'POST') return { statusCode: 405, body: 'Method not allowed' };
   const raw = event.isBase64Encoded ? Buffer.from(event.body || '', 'base64').toString('utf8') : (event.body || '');
   if (!validSignature(raw, event.headers['x-paystack-signature'], secret)) {

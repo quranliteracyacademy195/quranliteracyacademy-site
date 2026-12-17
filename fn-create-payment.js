@@ -26,6 +26,25 @@ async function chargeFor(cur, id) {
 }
 module.exports.chargeFor = chargeFor;
 
+
+// Reads the Paystack key from Netlify's settings and ignores stray spaces or quote marks around it.
+function getSecret() {
+  return String(process.env.PAYSTACK_SECRET_KEY || '').trim().replace(/^["']+|["']+$/g, '').trim();
+}
+module.exports.getSecret = getSecret;
+
+// Safe self-check: GET .../create-payment?check=1 says whether a key is found. It never shows the key.
+function selfCheck() {
+  const k = getSecret();
+  return {
+    keyFound: k.length > 0,
+    keyLooksRight: /^sk_(test|live)_/.test(k),
+    mode: /^sk_test_/.test(k) ? 'test' : /^sk_live_/.test(k) ? 'live' : 'unknown',
+    keyLength: k.length,
+    paystackVariableNamesSeen: Object.keys(process.env).filter((n) => /paystack/i.test(n)).sort(),
+  };
+}
+
 const clean = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max);
 
 async function publicConfig() {
@@ -39,10 +58,13 @@ async function publicConfig() {
 }
 
 exports.handler = async (event) => {
-  if (event.httpMethod === 'GET') return json(200, await publicConfig());
+  if (event.httpMethod === 'GET') {
+    if (event.queryStringParameters && event.queryStringParameters.check) return json(200, selfCheck());
+    return json(200, await publicConfig());
+  }
   if (event.httpMethod !== 'POST') return json(405, { error: 'Method not allowed' });
 
-  const secret = process.env.PAYSTACK_SECRET_KEY;
+  const secret = getSecret();
   if (!secret) return json(500, { error: 'Payments are not set up yet. Please pay through WhatsApp.' });
 
   let b;
