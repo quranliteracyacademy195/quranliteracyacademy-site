@@ -69,8 +69,10 @@
   </form>
 </div></div>
 
+<script src="/pay-api.js"></script>
 <script>
 (function(){
+  var API=String(window.PAY_API||'').replace(/\/+$/,''); if(API.indexOf('http')!==0)API='';
   var SYM={USD:'$',GBP:'£',GHS:'GH₵'}, cfg=null, cur=null, plan=null;
   var $=function(i){return document.getElementById(i)};
   function fmt(c,n){return SYM[c]+Number(n).toLocaleString('en-US')}
@@ -96,7 +98,7 @@
   }
   function setCur(c){cur=c;document.querySelectorAll('#curs input').forEach(function(i){i.checked=(i.value===c)});if(cfg)render()}
   document.querySelectorAll('#curs input').forEach(function(i){i.addEventListener('change',function(){setCur(i.value)})});
-  fetch('/.netlify/functions/create-payment').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
+  (API?fetch(API+'/config'):Promise.reject()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
     cfg=c; var q=new URLSearchParams(location.search), p=q.get('plan'), cc=(q.get('currency')||'').toUpperCase();
     if(p&&cfg.plans[p])plan=p; setCur(SYM[cc]?cc:guess());
   }).catch(function(){$('plans').innerHTML='<p class="note">Online payment is not available right now. Please <a href="https://wa.me/233243083957" target="_blank" rel="noopener">message us on WhatsApp</a> to pay.</p>'});
@@ -106,7 +108,7 @@
     if(!f.name.value.trim()||!f.student.value.trim()||!f.email.value.trim()||!f.whatsapp.value.trim()){err.textContent='Please fill in all the fields.';return}
     if(!$('agree').checked){err.textContent='Please tick the box to confirm the policies.';return}
     var btn=$('go'); btn.disabled=true; btn.textContent='Please wait…';
-    fetch('/.netlify/functions/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    fetch(API+'/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
       .then(function(x){ if(x.ok&&x.d.url){location.href=x.d.url} else {err.textContent=x.d.error||'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Continue to payment'} })
       .catch(function(){err.textContent='Could not connect. Please try again.';btn.disabled=false;btn.textContent='Continue to payment'});
