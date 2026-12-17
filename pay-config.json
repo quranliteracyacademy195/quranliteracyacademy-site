@@ -1,0 +1,60 @@
+{
+  "plans": {
+    "p2": {
+      "label": "2 days a week \u00b7 8 classes a month",
+      "display": {
+        "GHS": 600,
+        "USD": 70,
+        "GBP": 70
+      }
+    },
+    "p3": {
+      "label": "3 days a week \u00b7 12 classes a month",
+      "display": {
+        "GHS": 800,
+        "USD": 110,
+        "GBP": 110
+      }
+    },
+    "p4": {
+      "label": "4 days a week \u00b7 16 classes a month",
+      "display": {
+        "GHS": 1000,
+        "USD": 150,
+        "GBP": 150
+      }
+    },
+    "p5": {
+      "label": "5 days a week \u00b7 20 classes a month",
+      "display": {
+        "GHS": 1200,
+        "USD": 180,
+        "GBP": 180
+      }
+    }
+  },
+  "chargeGHS": {
+    "GHS": {
+      "p2": 600,
+      "p3": 800,
+      "p4": 1000,
+      "p5": 1200
+    },
+    "USD": {
+      "p2": null,
+      "p3": null,
+      "p4": null,
+      "p5": null
+    },
+    "GBP": {
+      "p2": null,
+      "p3": null,
+      "p4": null,
+      "p5": null
+    }
+  },
+  "ratesToGHS": {
+    "USD": 13,
+    "GBP": 17
+  }
+}

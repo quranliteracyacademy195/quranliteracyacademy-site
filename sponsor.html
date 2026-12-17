@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sponsor a Student | Quran Literacy Academy</title><meta name="description" content="Sponsor a student, an orphan or a revert, or apply for a sponsored Quran class at Quran Literacy Academy."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b4a33"><link rel="canonical" href="https://quranliteracyacademy.com/sponsor"></head><body><header><div class="bar"><a class="logo" href="/"><i>ق</i> Quran Literacy Academy</a><button class="burger" aria-label="Menu">☰</button>
+<nav><a href="/#programs">Courses</a><a href="teachers.html">Teachers</a><a href="sponsor.html">Sponsor</a><a href="/#pricing">Pricing</a><a href="/#reviews">Reviews</a><a href="blog.html">Blog</a><a href="/#faq">FAQ</a><a class="btn" href="/#trial">Free trial</a></nav></div></header>
+<div class="hero" style="padding:70px 0"><div class="wrap"><h1 style="font-size:clamp(1.9rem,5vw,3rem)">Help a student <em>learn the Quran</em></h1>
+<p>Your sponsorship gives lessons to students who could not otherwise afford them, including orphans and new Muslims.</p>
+<div class="cta"><a class="btn" href="#sponsor">Sponsor now</a><a class="btn ghost" href="#apply">Apply for a place</a></div></div></div>
+
+<section><div class="wrap"><span class="eyebrow">Our sponsored classes</span><h2>Three classes, sponsored for students</h2>
+<p class="lead">Each class is taught by our teachers. Students attend free, supported by sponsors.</p>
+<div class="grid g3">
+<div class="sp-card"><span class="badge">Class 1</span><h3>Students in need</h3><p>For students who cannot afford fees. We confirm each student's need before offering a sponsored place.</p></div>
+<div class="sp-card"><span class="badge">Class 2</span><h3>Orphans</h3><p>A dedicated class for orphans, giving them a safe and encouraging place to learn the Quran.</p></div>
+<div class="sp-card"><span class="badge">Class 3</span><h3>Reverts</h3><p>A class for new Muslims, taught with patience from the very first letters.</p></div></div>
+<p class="note" style="margin-top:22px">Our sponsored classes are currently for <b>women and girls</b>. We hope to open one or two classes for men when we receive enough sponsorship.</p></div></section>
+
+<section class="alt"><div class="wrap"><span class="eyebrow">Ways to help</span><h2>How you can sponsor</h2>
+<p class="lead">Choose what feels right for you. Every contribution helps a student keep learning.</p>
+<div class="grid g3">
+<div class="sp-card"><h3>Sponsor a whole class</h3><p>Support one of our sponsored classes so every student in it can keep learning.</p></div>
+<div class="sp-card"><h3>Sponsor an orphan</h3><p>Cover the lessons of an orphan studying the Quran with us.</p></div>
+<div class="sp-card"><h3>Sponsor a revert</h3><p>Support a new Muslim learning to read the Quran.</p></div>
+<div class="sp-card"><h3>Sponsor a student in need</h3><p>Help a student whose family cannot afford lessons.</p></div>
+<div class="sp-card"><h3>Help open a men's class</h3><p>Contribute towards starting sponsored classes for men.</p></div>
+<div class="sp-card"><h3>Give to the general fund</h3><p>Let us place your support where it is needed most.</p></div></div>
+<p class="note" style="margin-bottom:6px">Prefer to write to us directly? Email <a href="mailto:sponsor@quranliteracyacademy.com"><b>sponsor@quranliteracyacademy.com</b></a>.</p>
+<p class="note">After you send the form below, we will reply with the ways you can give. We protect the privacy of sponsored students and do not publish their names or photos without a guardian's permission.</p></div></section>
+
+<section id="sponsor"><div class="wrap"><span class="eyebrow">Sponsor</span><h2>Become a sponsor</h2>
+<p class="lead">Tell us how you would like to help and we will contact you.</p>
+<form name="sponsor" method="POST" action="/sponsor-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="sponsor"><p hidden><label>Leave empty: <input name="bot-field"></label></p>
+<div class="row"><div><label for="sname">Your name</label><input id="sname" name="name" required></div>
+<div><label for="semail">Email</label><input id="semail" name="email" type="email" required></div></div>
+<div class="row"><div><label for="swa">WhatsApp number (optional)</label><input id="swa" name="whatsapp" type="tel"></div>
+<div><label for="scountry">Country</label><input id="scountry" name="country"></div></div>
+<div><label for="stype">I would like to</label><select id="stype" name="sponsor_type">
+<option>Sponsor a whole class</option><option>Sponsor an orphan</option><option>Sponsor a revert</option><option>Sponsor a student in need</option><option>Help open a men's class</option><option>Give to the general fund</option><option>Not sure yet, please advise</option></select></div>
+<div><label for="smsg">Message (optional)</label><textarea id="smsg" name="message" rows="4" placeholder="Any amount or questions you would like to share"></textarea></div>
+<button class="btn" type="submit">Send my sponsorship request</button></form></div></section>
+
+<section class="alt" id="apply"><div class="wrap"><span class="eyebrow">Apply</span><h2>Apply for a sponsored place</h2>
+<p class="lead">For women and girls who cannot afford lessons, orphans, and reverts. Places are limited and each request is reviewed.</p>
+<form name="sponsored-place" method="POST" action="/application-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="sponsored-place"><p hidden><label>Leave empty: <input name="bot-field"></label></p>
+<div class="row"><div><label for="aname">Student's name</label><input id="aname" name="student_name" required></div>
+<div><label for="aage">Student's age</label><input id="aage" name="student_age" type="number" min="3" max="100"></div></div>
+<div class="row"><div><label for="agname">Your name (if applying for someone else)</label><input id="agname" name="applicant_name"></div>
+<div><label for="acountry">Country</label><input id="acountry" name="country" required></div></div>
+<div class="row"><div><label for="awa">WhatsApp number</label><input id="awa" name="whatsapp" type="tel" required></div>
+<div><label for="aemail">Email (optional)</label><input id="aemail" name="email" type="email"></div></div>
+<div><label for="acat">Which class?</label><select id="acat" name="category"><option>Student in need</option><option>Orphan</option><option>Revert (new Muslim)</option></select></div>
+<div><label for="alevel">Current level</label><select id="alevel" name="level"><option>Complete beginner</option><option>Knows Arabic letters</option><option>Can read slowly</option><option>Reads fluently</option></select></div>
+<div><label for="astory">Tell us briefly about the situation</label><textarea id="astory" name="situation" rows="5" required placeholder="Why a sponsored place would help"></textarea></div>
+<label class="chk"><input type="checkbox" name="understand" value="yes" required><span>I understand that sponsored places are limited and each request is reviewed before a place is offered.</span></label>
+<button class="btn" type="submit">Submit application</button></form>
+<p class="note">Your details are private and used only to review this request. Questions? Email <a href="mailto:info@quranliteracyacademy.com">info@quranliteracyacademy.com</a>.</p></div></section>
+<footer><p>&copy; <script>document.write(new Date().getFullYear())</script> Quran Literacy Academy. All rights reserved.</p>
+<p style="margin-top:8px"><a href="teachers.html">Teachers</a> · <a href="sponsor.html">Sponsor a student</a> · <a href="blog.html">Blog</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refunds</a> · <a href="feedback.html">Leave feedback</a></p><p class="social" style="margin-top:8px">Follow us: <a href="https://www.facebook.com/share/1JJcW2EZk3/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@quranliteracyacademy" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/quran_literacy_academy/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/233243083957" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+<a class="wa" href="https://wa.me/233243083957?text=Assalamu%20alaikum%2C%20I%20would%20like%20to%20ask%20about%20classes." target="_blank" rel="noopener">WhatsApp</a><script src="script.js"></script></body></html>

@@ -1,0 +1,7 @@
+[build]
+  publish = "."
+  command = "mkdir -p netlify/functions && cp fn-create-payment.js netlify/functions/create-payment.js && cp fn-paystack-webhook.js netlify/functions/paystack-webhook.js && cp pay-config.json netlify/functions/pay-config.json"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"

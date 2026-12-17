@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Registration | Quran Literacy Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b4a33"><meta name="robots" content="noindex, nofollow">
+<style>
+.sec{margin:14px 0 -4px;padding-top:18px;border-top:1px solid #e3dfcc}
+.sec:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.sec h3{font-family:'Playfair Display',serif;color:var(--green);font-size:1.25rem}
+.sec p{color:var(--mute);font-size:.9rem;margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px 18px}
+.opts .chk{align-items:center}
+.opts .chk input{margin-top:0}
+.req{color:#b3402a}
+.guard{transition:opacity .2s}
+.hint{font-weight:400;color:var(--mute);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="/"><i>ق</i> Quran Literacy Academy</a>
+    <a class="btn" href="/" style="padding:9px 18px;font-size:.9rem">← Back to site</a>
+  </div>
+</header>
+
+<div class="page">
+  <div class="wrap">
+    <span class="eyebrow">Student registration</span>
+    <h2 style="text-align:center">Welcome to Quran Literacy Academy</h2>
+    <p class="lead">This form is for students who have already joined us. It takes about five minutes. Please fill in one form for each student.</p>
+
+    <form name="student-registration" method="POST" action="/register-thanks.html" data-netlify="true" netlify-honeypot="bot-field" id="reg">
+      <input type="hidden" name="form-name" value="student-registration">
+      <p hidden><label>Leave empty: <input name="bot-field"></label></p>
+
+      <div class="sec"><h3>1. About the student</h3></div>
+      <div class="row">
+        <div><label for="sname">Student's full name <span class="req">*</span></label><input id="sname" name="student_name" required autocomplete="off"></div>
+        <div><label for="sgender">Gender <span class="req">*</span></label>
+          <select id="sgender" name="student_gender" required><option value="">Choose…</option><option>Female</option><option>Male</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="sage">Age <span class="req">*</span></label><input id="sage" name="student_age" type="number" min="3" max="100" required></div>
+        <div><label for="scountry">Country <span class="req">*</span></label><input id="scountry" name="country" required placeholder="e.g. UK"></div>
+      </div>
+      <div class="row">
+        <div><label for="scity">City</label><input id="scity" name="city" placeholder="e.g. London"></div>
+        <div><label for="stz">Time zone <span class="req">*</span></label><input id="stz" name="time_zone" required placeholder="e.g. GMT, EST, GMT+1"></div>
+      </div>
+
+      <div class="sec"><h3>2. Contact details</h3></div>
+      <div class="row">
+        <div><label for="swa">WhatsApp number (with country code) <span class="req">*</span></label><input id="swa" name="whatsapp" type="tel" required placeholder="+44 7..."></div>
+        <div><label for="semail">Email <span class="req">*</span></label><input id="semail" name="email" type="email" required></div>
+      </div>
+
+      <div class="sec guard"><h3>3. Parent or guardian</h3><p id="guardnote">Required if the student is under 18. Adults can skip this section.</p></div>
+      <div class="row guard">
+        <div><label for="gname">Parent or guardian's full name <span class="req gstar" hidden>*</span></label><input id="gname" name="guardian_name"></div>
+        <div><label for="grel">Relationship to the student <span class="req gstar" hidden>*</span></label>
+          <select id="grel" name="guardian_relationship"><option value="">Choose…</option><option>Mother</option><option>Father</option><option>Guardian</option><option>Other</option></select></div>
+      </div>
+      <div class="row guard">
+        <div><label for="gwa">Parent or guardian's WhatsApp <span class="req gstar" hidden>*</span></label><input id="gwa" name="guardian_whatsapp" type="tel" placeholder="+44 7..."></div>
+        <div><label for="gemail">Parent or guardian's email <span class="hint">(optional)</span></label><input id="gemail" name="guardian_email" type="email"></div>
+      </div>
+
+      <div class="sec"><h3>4. What the student will learn</h3></div>
+      <div>
+        <label>Programs <span class="hint">(choose all that apply)</span></label>
+        <div class="opts">
+          <label class="chk"><input type="checkbox" name="programs" value="Quran reading"><span>Quran reading</span></label>
+          <label class="chk"><input type="checkbox" name="programs" value="Tajweed"><span>Tajweed</span></label>
+          <label class="chk"><input type="checkbox" name="programs" value="Hifz (memorization)"><span>Hifz (memorization)</span></label>
+          <label class="chk"><input type="checkbox" name="programs" value="Arabic"><span>Arabic</span></label>
+          <label class="chk"><input type="checkbox" name="programs" value="Not sure yet"><span>Not sure yet</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <div><label for="slevel">Current level <span class="req">*</span></label>
+          <select id="slevel" name="level" required><option value="">Choose…</option><option>Complete beginner</option><option>Knows Arabic letters</option><option>Can read slowly</option><option>Reads fluently, wants Tajweed or memorization</option><option>Already memorizing</option></select></div>
+        <div><label for="spkg">Plan <span class="req">*</span></label>
+          <select id="spkg" name="plan" required><option value="">Choose…</option><option>2 days a week - 8 classes a month</option><option>3 days a week - 12 classes a month</option><option>4 days a week - 16 classes a month</option><option>5 days a week - 20 classes a month</option><option>Sponsored place (already offered to me)</option></select></div>
+      </div>
+      <div><label for="sprev">Previous Quran or Arabic learning <span class="hint">(optional)</span></label>
+        <textarea id="sprev" name="previous_learning" rows="3" placeholder="For example: finished Qaida, reads Juz Amma, memorized a few short surahs"></textarea></div>
+
+      <div class="sec"><h3>5. Class schedule</h3></div>
+      <div>
+        <label>Days that suit the student <span class="hint">(choose all that apply)</span></label>
+        <div class="opts">
+          <label class="chk"><input type="checkbox" name="days" value="Monday"><span>Mon</span></label>
+          <label class="chk"><input type="checkbox" name="days" value="Tuesday"><span>Tue</span></label>
+          <label class="chk"><input type="checkbox" name="days" value="Wednesday"><span>Wed</span></label>
+          <label class="chk"><input type="checkbox" name="days" value="Thursday"><span>Thu</span></label>
+          <label class="chk"><input type="checkbox" name="days" value="Friday"><span>Fri</span></label>
+          <label class="chk"><input type="checkbox" name="days" value="Saturday"><span>Sat</span></label>
+          <label class="chk"><input type="checkbox" name="days" value="Sunday"><span>Sun</span></label>
+        </div>
+      </div>
+      <div class="row">
+        <div><label for="stime">Best times of day <span class="req">*</span></label><input id="stime" name="preferred_times" required placeholder="e.g. 5pm to 7pm, after school"></div>
+        <div><label for="sstart">Preferred start date <span class="hint">(optional)</span></label><input id="sstart" name="start_date" type="date"></div>
+      </div>
+      <div><label for="steacher">Teacher preference</label>
+        <select id="steacher" name="teacher_preference"><option>No preference</option><option>Female teacher</option><option>Male teacher</option></select></div>
+
+      <div class="sec"><h3>6. A few last things</h3></div>
+      <div><label for="sheard">How did you hear about us? <span class="hint">(optional)</span></label>
+        <select id="sheard" name="heard_from"><option value="">Choose…</option><option>TikTok</option><option>Instagram</option><option>Facebook</option><option>LinkedIn</option><option>Google search</option><option>A friend or family member</option><option>A mosque or community group</option><option>Other</option></select></div>
+      <div><label for="snotes">Anything else we should know? <span class="hint">(optional)</span></label>
+        <textarea id="snotes" name="notes" rows="3" placeholder="For example: learning needs, a recommended teacher, or questions for us"></textarea></div>
+
+      <label class="chk"><input type="checkbox" name="details_correct" value="yes" required><span>I confirm that the details above are correct. <span class="req">*</span></span></label>
+      <label class="chk"><input type="checkbox" name="agree_policies" value="yes" required><span>I have read and agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a>, <a href="/refund" target="_blank" rel="noopener">Refund policy</a> and <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a>. <span class="req">*</span></span></label>
+      <label class="chk guard"><input type="checkbox" id="gcons" name="guardian_consent" value="yes"><span>I am the student's parent or guardian and I agree to this registration. <span class="hint">(Required for students under 18.)</span></span></label>
+
+      <button class="btn" type="submit">Submit registration</button>
+      <p class="hint" style="text-align:center">Your details are used only to run your classes and contact you.</p>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+  var age=document.getElementById('sage');
+  var guardFields=['gname','grel','gwa'].map(function(i){return document.getElementById(i)});
+  var cons=document.getElementById('gcons');
+  var stars=document.querySelectorAll('.gstar');
+  var note=document.getElementById('guardnote');
+  var guards=document.querySelectorAll('.guard');
+  function update(){
+    var a=parseInt(age.value,10);
+    var minor=!isNaN(a)&&a<18;
+    guardFields.forEach(function(f){f.required=minor});
+    cons.required=minor;
+    stars.forEach(function(s){s.hidden=!minor});
+    guards.forEach(function(g){g.style.opacity=(!isNaN(a)&&a>=18)?'.55':'1'});
+    note.textContent=minor?'Please fill in this section, because the student is under 18.':'Required if the student is under 18. Adults can skip this section.';
+  }
+  age.addEventListener('input',update);update();
+})();
+</script>
+
+<footer><p>&copy; Quran Literacy Academy</p><p class="social" style="margin-top:8px">Follow us: <a href="https://www.facebook.com/share/1JJcW2EZk3/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@quranliteracyacademy" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/quran_literacy_academy/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/233243083957" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+</body>
+</html>

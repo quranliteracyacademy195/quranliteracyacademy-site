@@ -1,0 +1,22 @@
+[
+  {
+    "name": "Rashida Inusah",
+    "role": "Founder · Hafizatul Quran",
+    "gender": "Female",
+    "bio": "Specialized in Quran memorization, Tajweed and recitation.",
+    "photo": "/rashida-inusah.jpg"
+  },
+  {
+    "name": "Mahmood Garba",
+    "role": "Teacher · Hafizul Qur'an",
+    "gender": "Male",
+    "bio": "Specialized in Quran memorization, Tajweed and recitation."
+  },
+  {
+    "name": "Fatima Ibrahim Lawal",
+    "role": "Teacher · Hafizatul Quran",
+    "gender": "Female",
+    "bio": "Specialized in Quran recitation, memorization and Tajweed.",
+    "photo": "/fatima-lawal.jpg"
+  }
+]

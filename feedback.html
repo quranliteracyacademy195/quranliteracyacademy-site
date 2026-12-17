@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Share Your Feedback | Quran Literacy Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b4a33"><link rel="canonical" href="https://quranliteracyacademy.com/feedback"></head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="/"><i>ق</i> Quran Literacy Academy</a>
+    <a class="btn" href="/" style="padding:9px 18px;font-size:.9rem">← Back to site</a>
+  </div>
+</header>
+
+<div class="page">
+  <div class="wrap">
+    <span class="eyebrow">Feedback</span>
+    <h2>How was your experience?</h2>
+    <p class="lead">Your feedback helps us improve and helps other families decide. It takes about a minute.</p>
+
+    <form name="feedback" method="POST" action="/feedback-thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="feedback">
+      <p hidden><label>Leave empty: <input name="bot-field"></label></p>
+
+      <div class="row">
+        <div><label for="fname">Your name</label><input id="fname" name="name" required></div>
+        <div><label for="frole">You are a…</label>
+          <select id="frole" name="role"><option>Parent</option><option>Student</option></select></div>
+      </div>
+      <div class="row">
+        <div><label for="fcountry">Country</label><input id="fcountry" name="country" placeholder="e.g. UK"></div>
+        <div><label for="femail">Email (private, optional)</label><input id="femail" name="email" type="email"></div>
+      </div>
+
+      <div>
+        <label>Your rating</label>
+        <div class="rate">
+          <input type="radio" id="s5" name="rating" value="5" required><label for="s5" title="5 stars">★</label>
+          <input type="radio" id="s4" name="rating" value="4"><label for="s4" title="4 stars">★</label>
+          <input type="radio" id="s3" name="rating" value="3"><label for="s3" title="3 stars">★</label>
+          <input type="radio" id="s2" name="rating" value="2"><label for="s2" title="2 stars">★</label>
+          <input type="radio" id="s1" name="rating" value="1"><label for="s1" title="1 star">★</label>
+        </div>
+      </div>
+
+      <div><label for="fmsg">Your feedback</label>
+        <textarea id="fmsg" name="message" rows="5" required placeholder="What went well? What could be better?"></textarea></div>
+
+      <label class="chk"><input type="checkbox" name="may_publish" value="yes">
+        <span>You may show my feedback and first name on the academy website. (Optional. We never publish email addresses.)</span></label>
+
+      <button class="btn" type="submit">Send feedback</button>
+    </form>
+  </div>
+</div>
+
+<footer><p>&copy; Quran Literacy Academy</p><p class="social" style="margin-top:8px">Follow us: <a href="https://www.facebook.com/share/1JJcW2EZk3/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@quranliteracyacademy" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/quran_literacy_academy/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/233243083957" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+</body>
+</html>

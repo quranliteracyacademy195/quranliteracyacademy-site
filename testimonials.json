@@ -1,0 +1,30 @@
+[
+ {
+  "name": "Rayan",
+  "role": "Student",
+  "country": "Ghana",
+  "rating": 5,
+  "text": "Lovely teacher! Very patient and punctual."
+ },
+ {
+  "name": "Jihan",
+  "role": "Student",
+  "country": "Ghana",
+  "rating": 5,
+  "text": "It actually went well, the patience and the dedication in making you understand and read well is top notch. I am glad to be part of Quran Literacy Academy."
+ },
+ {
+  "name": "Hulya",
+  "role": "Parent",
+  "country": "Ghana",
+  "rating": 5,
+  "text": "The teacher was very kind and knowledgeable. She taught my kids with care."
+ },
+ {
+  "name": "Raheema",
+  "role": "Student",
+  "country": "Ghana",
+  "rating": 5,
+  "text": "Amazing Teacher!!! So patient and passionate with her students!"
+ }
+]

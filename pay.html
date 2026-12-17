@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Monthly Fees | Quran Literacy Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#0b4a33"><meta name="robots" content="noindex, nofollow">
+<style>
+.plans{display:grid;gap:10px}
+.plan{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid #d6d2c0;border-radius:14px;padding:14px 16px;background:#fff;cursor:pointer;margin:0;font-weight:600;color:var(--green)}
+.plan input{width:auto;margin:0 10px 0 0}
+.plan .l{display:flex;align-items:center}
+.plan .p{font-family:'Playfair Display',serif;font-size:1.3rem;white-space:nowrap}
+.plan:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,166,42,.3);background:#fffdf4}
+.cur{display:flex;gap:8px;width:100%}
+.cur label{margin:0;flex:1;white-space:nowrap;text-align:center;border:1.5px solid #d6d2c0;border-radius:999px;padding:10px;background:#fff;cursor:pointer;font-weight:700}
+.cur input{display:none}
+.cur label:has(input:checked){background:var(--green);color:#fff;border-color:var(--green)}
+.note{background:#f4f1e4;border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--mute)}
+.note b{color:var(--green)}
+.err{color:#b3402a;font-weight:600;min-height:1.2em}
+.req{color:#b3402a}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="/"><i>ق</i> Quran Literacy Academy</a>
+    <a class="btn" href="/" style="padding:9px 18px;font-size:.9rem">← Back to site</a>
+  </div>
+</header>
+
+<div class="page"><div class="wrap">
+  <span class="eyebrow">Monthly fees</span>
+  <h2 style="text-align:center">Pay your monthly plan</h2>
+  <p class="lead">For students who have joined us. Choose your plan and currency, then you will go to Paystack's secure page to pay by card or mobile money. We never see your card details.</p>
+
+  <form id="pay" novalidate>
+    <div><label>Currency</label>
+      <div class="cur" id="curs">
+        <label><input type="radio" name="currency" value="USD">USD $</label>
+        <label><input type="radio" name="currency" value="GBP">GBP £</label>
+        <label><input type="radio" name="currency" value="GHS">GHS GH₵</label>
+      </div></div>
+    <div><label>Plan</label><div class="plans" id="plans"><p class="note">Loading plans…</p></div></div>
+    <div class="note" id="note" hidden></div>
+    <div class="row">
+      <div><label for="pname">Your full name <span class="req">*</span></label><input id="pname" name="name" required autocomplete="name"></div>
+      <div><label for="pstudent">Student's name <span class="req">*</span></label><input id="pstudent" name="student" required></div>
+    </div>
+    <div class="row">
+      <div><label for="pemail">Email <span class="req">*</span></label><input id="pemail" name="email" type="email" required autocomplete="email"></div>
+      <div><label for="pwa">WhatsApp number <span class="req">*</span></label><input id="pwa" name="whatsapp" type="tel" required placeholder="+44 7..."></div>
+    </div>
+    <label class="chk"><input type="checkbox" id="agree" required> I have read the <a href="/refund" target="_blank">refund policy</a> and the <a href="/terms" target="_blank">terms</a>.</label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit" disabled>Continue to payment</button>
+    <p style="text-align:center;color:var(--mute);font-size:.85rem">Secured by Paystack. Need help? <a href="https://wa.me/233243083957" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+  </form>
+
+  <!-- Lets Netlify register the form that records confirmed payments (filled by the server, not shown) -->
+  <form name="payment-received" data-netlify="true" style="display:none" aria-hidden="true">
+    <input name="status"><input name="reference"><input name="payer_name"><input name="student_name"><input name="whatsapp"><input name="email"><input name="plan"><input name="shown_to_customer"><input name="charged"><input name="paid_at">
+  </form>
+</div></div>
+
+<script>
+(function(){
+  var SYM={USD:'$',GBP:'£',GHS:'GH₵'}, cfg=null, cur=null, plan=null;
+  var $=function(i){return document.getElementById(i)};
+  function fmt(c,n){return SYM[c]+Number(n).toLocaleString('en-US')}
+  function guess(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
+    if(tz==='Africa/Accra')return 'GHS'; if(tz==='Europe/London')return 'GBP';}catch(e){} return 'USD'}
+  function render(){
+    var box=$('plans'); box.innerHTML='';
+    Object.keys(cfg.plans).forEach(function(id){
+      var p=cfg.plans[id], lab=document.createElement('label'); lab.className='plan';
+      lab.innerHTML='<span class="l"><input type="radio" name="plan" value="'+id+'"'+(plan===id?' checked':'')+'><span>'+p.label+'</span></span><span class="p">'+fmt(cur,p.display[cur])+'</span>';
+      box.appendChild(lab);
+    });
+    box.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){plan=r.value;update()})});
+    update();
+  }
+  function update(){
+    var note=$('note'), btn=$('go'), ghs=plan&&cfg.currencies[cur]&&cfg.currencies[cur][plan];
+    note.hidden=true; btn.disabled=true;
+    if(!plan){return}
+    if(!ghs){note.hidden=false;note.innerHTML='Paying in <b>'+cur+'</b> is not available yet. Please <a href="https://wa.me/233243083957" target="_blank" rel="noopener">message us on WhatsApp</a> and we will help you pay.';return}
+    btn.disabled=false;
+    if(cur!=='GHS'){note.hidden=false;note.innerHTML='Our payment partner processes payments in Ghana cedis. On the next page you will see <b>GH₵'+Number(ghs).toLocaleString('en-US')+'</b>, and your bank converts it from your own currency.'}
+  }
+  function setCur(c){cur=c;document.querySelectorAll('#curs input').forEach(function(i){i.checked=(i.value===c)});if(cfg)render()}
+  document.querySelectorAll('#curs input').forEach(function(i){i.addEventListener('change',function(){setCur(i.value)})});
+  fetch('/.netlify/functions/create-payment').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
+    cfg=c; var q=new URLSearchParams(location.search), p=q.get('plan'), cc=(q.get('currency')||'').toUpperCase();
+    if(p&&cfg.plans[p])plan=p; setCur(SYM[cc]?cc:guess());
+  }).catch(function(){$('plans').innerHTML='<p class="note">Online payment is not available right now. Please <a href="https://wa.me/233243083957" target="_blank" rel="noopener">message us on WhatsApp</a> to pay.</p>'});
+  $('pay').addEventListener('submit',function(e){
+    e.preventDefault(); var err=$('err'); err.textContent='';
+    var f=e.target, body={plan:plan,currency:cur,name:f.name.value,student:f.student.value,email:f.email.value,whatsapp:f.whatsapp.value};
+    if(!f.name.value.trim()||!f.student.value.trim()||!f.email.value.trim()||!f.whatsapp.value.trim()){err.textContent='Please fill in all the fields.';return}
+    if(!$('agree').checked){err.textContent='Please tick the box to confirm the policies.';return}
+    var btn=$('go'); btn.disabled=true; btn.textContent='Please wait…';
+    fetch('/.netlify/functions/create-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(d){return {ok:r.ok,d:d}})})
+      .then(function(x){ if(x.ok&&x.d.url){location.href=x.d.url} else {err.textContent=x.d.error||'Something went wrong. Please try again.';btn.disabled=false;btn.textContent='Continue to payment'} })
+      .catch(function(){err.textContent='Could not connect. Please try again.';btn.disabled=false;btn.textContent='Continue to payment'});
+  });
+})();
+</script>
+
+<footer><p>&copy; Quran Literacy Academy</p><p class="social" style="margin-top:8px">Follow us: <a href="https://www.facebook.com/share/1JJcW2EZk3/" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.tiktok.com/@quranliteracyacademy" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.instagram.com/quran_literacy_academy/" target="_blank" rel="noopener">Instagram</a> · <a href="https://wa.me/233243083957" target="_blank" rel="noopener">WhatsApp</a></p>
+</footer>
+</body>
+</html>
