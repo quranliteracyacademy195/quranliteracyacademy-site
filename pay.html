@@ -20,6 +20,9 @@
 .cur label{margin:0;flex:1;white-space:nowrap;text-align:center;border:1.5px solid #d6d2c0;border-radius:999px;padding:10px;background:#fff;cursor:pointer;font-weight:700}
 .cur input{display:none}
 .cur label:has(input:checked){background:var(--green);color:#fff;border-color:var(--green)}
+.amt{display:flex;align-items:center;gap:8px;margin-top:10px}
+.amt span{font-weight:700;color:var(--green);font-size:1.2rem}
+.amt input{margin:0;max-width:200px;font-size:1.1rem}
 .note{background:#f4f1e4;border-radius:12px;padding:12px 14px;font-size:.9rem;color:var(--mute)}
 .note b{color:var(--green)}
 .err{color:#b3402a;font-weight:600;min-height:1.2em}
@@ -38,7 +41,7 @@
 <div class="page"><div class="wrap">
   <span class="eyebrow">Monthly fees</span>
   <h2 style="text-align:center">Pay your monthly plan</h2>
-  <p class="lead">For students who have joined us. Choose your plan and currency, then you will go to Paystack's secure page to pay by card or mobile money. We never see your card details.</p>
+  <p class="lead">For students who have joined us. Choose your plan (or pay any amount if you are paying in parts) and currency, then you will go to Paystack's secure page to pay by card or mobile money. We never see your card details.</p>
 
   <form id="pay" novalidate>
     <div><label>Currency</label>
@@ -48,6 +51,9 @@
         <label><input type="radio" name="currency" value="GHS">GHS GH₵</label>
       </div></div>
     <div><label>Plan</label><div class="plans" id="plans"><p class="note">Loading plans…</p></div></div>
+    <div id="amtbox" hidden><label for="amount">Amount you want to pay now <span class="req">*</span></label>
+      <div class="amt"><span id="asym"></span><input id="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="e.g. 50"></div>
+      <p style="color:var(--mute);font-size:.85rem;margin:6px 0 0" id="ahint"></p></div>
     <div class="note" id="note" hidden></div>
     <div class="row">
       <div><label for="pname">Your full name <span class="req">*</span></label><input id="pname" name="name" required autocomplete="name"></div>
@@ -74,6 +80,7 @@
 (function(){
   var API=String(window.PAY_API||'').replace(/\/+$/,''); if(API.indexOf('http')!==0)API='';
   var SYM={USD:'$',GBP:'£',GHS:'GH₵'}, cfg=null, cur=null, plan=null;
+  function amt(){var v=parseFloat($('amount').value);return isFinite(v)?v:NaN}
   var $=function(i){return document.getElementById(i)};
   function fmt(c,n){return SYM[c]+Number(n).toLocaleString('en-US')}
   function guess(){try{var tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';
@@ -85,26 +92,43 @@
       lab.innerHTML='<span class="l"><input type="radio" name="plan" value="'+id+'"'+(plan===id?' checked':'')+'><span>'+p.label+'</span></span><span class="p">'+fmt(cur,p.display[cur])+'</span>';
       box.appendChild(lab);
     });
+    if(cfg.custom){
+      var cl=document.createElement('label'); cl.className='plan';
+      cl.innerHTML='<span class="l"><input type="radio" name="plan" value="custom"'+(plan==='custom'?' checked':'')+'><span>Pay any amount <small style="font-weight:400;color:var(--mute)">(part payment)</small></span></span><span class="p">'+SYM[cur]+'…</span>';
+      box.appendChild(cl);
+    }
     box.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){plan=r.value;update()})});
     update();
   }
   function update(){
     var note=$('note'), btn=$('go'), ghs=plan&&cfg.currencies[cur]&&cfg.currencies[cur][plan];
     note.hidden=true; btn.disabled=true;
+    $('amtbox').hidden=(plan!=='custom');
     if(!plan){return}
+    if(plan==='custom'){
+      var lo=cfg.custom.min[cur], hi=cfg.custom.max[cur], a=amt();
+      $('asym').textContent=SYM[cur]; $('ahint').textContent='Smallest payment '+fmt(cur,lo)+'. Largest '+fmt(cur,hi)+'.';
+      var rate=cur==='GHS'?1:cfg.rates[cur];
+      if(!(a>=lo&&a<=hi)){return}
+      btn.disabled=false;
+      if(cur!=='GHS'){note.hidden=false;note.innerHTML='Our payment partner processes payments in Ghana cedis. On the next page you will see <b>GH₵'+(Math.round(a*rate*100)/100).toLocaleString('en-US')+'</b>, and your bank converts it from your own currency.'}
+      return;
+    }
     if(!ghs){note.hidden=false;note.innerHTML='Paying in <b>'+cur+'</b> is not available yet. Please <a href="https://wa.me/233243083957" target="_blank" rel="noopener">message us on WhatsApp</a> and we will help you pay.';return}
     btn.disabled=false;
     if(cur!=='GHS'){note.hidden=false;note.innerHTML='Our payment partner processes payments in Ghana cedis. On the next page you will see <b>GH₵'+Number(ghs).toLocaleString('en-US')+'</b>, and your bank converts it from your own currency.'}
   }
   function setCur(c){cur=c;document.querySelectorAll('#curs input').forEach(function(i){i.checked=(i.value===c)});if(cfg)render()}
   document.querySelectorAll('#curs input').forEach(function(i){i.addEventListener('change',function(){setCur(i.value)})});
+  $('amount').addEventListener('input',update);
   (API?fetch(API+'/config'):Promise.reject()).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(c){
-    cfg=c; var q=new URLSearchParams(location.search), p=q.get('plan'), cc=(q.get('currency')||'').toUpperCase();
-    if(p&&cfg.plans[p])plan=p; setCur(SYM[cc]?cc:guess());
+    cfg=c; cfg.rates={USD:13,GBP:17}; var q=new URLSearchParams(location.search), p=q.get('plan'), cc=(q.get('currency')||'').toUpperCase();
+    if(p&&(cfg.plans[p]||(p==='custom'&&cfg.custom)))plan=p; setCur(SYM[cc]?cc:guess());
   }).catch(function(){$('plans').innerHTML='<p class="note">Online payment is not available right now. Please <a href="https://wa.me/233243083957" target="_blank" rel="noopener">message us on WhatsApp</a> to pay.</p>'});
   $('pay').addEventListener('submit',function(e){
     e.preventDefault(); var err=$('err'); err.textContent='';
     var f=e.target, body={plan:plan,currency:cur,name:f.name.value,student:f.student.value,email:f.email.value,whatsapp:f.whatsapp.value};
+    if(plan==='custom'){body.amount=amt(); var lo=cfg.custom.min[cur],hi=cfg.custom.max[cur]; if(!(body.amount>=lo&&body.amount<=hi)){err.textContent='Please enter an amount between '+fmt(cur,lo)+' and '+fmt(cur,hi)+'.';return}}
     if(!f.name.value.trim()||!f.student.value.trim()||!f.email.value.trim()||!f.whatsapp.value.trim()){err.textContent='Please fill in all the fields.';return}
     if(!$('agree').checked){err.textContent='Please tick the box to confirm the policies.';return}
     var btn=$('go'); btn.disabled=true; btn.textContent='Please wait…';
